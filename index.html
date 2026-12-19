@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>بيت القرار — أعماق حية | نموذج بصري</title>
+<style>
+:root{
+  --navy-0:#050b1d;--navy-1:#08122b;--navy-2:#0d1b3e;--navy-3:#14265a;
+  --surface:#0e1d42;--surface-2:#13275a;--line:rgba(148,178,255,.16);
+  --text:#eef3ff;--muted:#a9bce6;--faint:#7288b8;
+  --violet:#8b5cf6;--violet-2:#a78bfa;--sky:#38bdf8;--gold:#f5b942;
+  --green:#34d399;--red:#fb7185;--shadow:0 24px 60px rgba(0,0,0,.45);
+  --card:#10204a;--card-2:#162a5e;--input:#0a1736;
+}
+html[data-theme="light"]{
+  --navy-0:#eef2ff;--navy-1:#e6ecff;--navy-2:#dbe5ff;--navy-3:#c9d8ff;
+  --surface:#ffffff;--surface-2:#f3f6ff;--line:rgba(30,58,138,.14);
+  --text:#0b1f3a;--muted:#43598a;--faint:#7288b8;
+  --card:#ffffff;--card-2:#f6f8ff;--input:#ffffff;
+  --shadow:0 24px 60px rgba(30,58,138,.16);
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:
+ radial-gradient(900px 500px at 85% -10%,rgba(139,92,246,.35),transparent 60%),
+ radial-gradient(800px 500px at 0% 110%,rgba(56,189,248,.22),transparent 60%),
+ linear-gradient(160deg,var(--navy-0),var(--navy-1) 45%,var(--navy-2));
+ color:var(--text);min-height:100vh;transition:background .3s,color .3s}
+button{font:inherit;cursor:pointer}
+.app{display:grid;grid-template-columns:248px 1fr;min-height:100vh}
+/* sidebar */
+.side{padding:20px 16px;border-inline-end:1px solid var(--line);background:linear-gradient(180deg,rgba(139,92,246,.10),transparent 40%);display:flex;flex-direction:column;gap:18px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand img{width:52px;height:52px;object-fit:contain;border-radius:14px;background:rgba(255,255,255,.06);padding:4px}
+.brand h1{font-size:19px;margin:0}
+.brand small{color:var(--muted);display:block;font-size:12px;margin-top:2px}
+.nav{display:flex;flex-direction:column;gap:4px}
+.nav .grp{font-size:11px;color:var(--faint);margin:12px 8px 4px;letter-spacing:.04em}
+.nav button{display:flex;align-items:center;gap:10px;width:100%;text-align:right;background:none;border:0;color:var(--muted);padding:10px 12px;border-radius:12px;transition:.18s}
+.nav button:hover{background:var(--surface-2);color:var(--text)}
+.nav button.active{background:linear-gradient(90deg,rgba(139,92,246,.28),rgba(56,189,248,.14));color:var(--text);box-shadow:inset 0 0 0 1px var(--line)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--faint);flex:none}
+.dot.on{background:var(--green);box-shadow:0 0 0 4px rgba(52,211,153,.18)}
+.badge{margin-inline-start:auto;background:var(--gold);color:#231600;font-size:11px;font-weight:700;border-radius:999px;padding:1px 8px}
+.badge.sky{background:var(--sky);color:#03263a}
+.side .foot{margin-top:auto;font-size:12px;color:var(--faint);line-height:1.7}
+/* main */
+.main{padding:22px 26px 90px;min-width:0}
+.top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:18px}
+.top h2{margin:0;font-size:26px}
+.top p{margin:4px 0 0;color:var(--muted);font-size:14px}
+.spacer{flex:1}
+.search{background:var(--input);border:1px solid var(--line);color:var(--text);border-radius:12px;padding:10px 14px;min-width:220px}
+.btn{border:0;border-radius:12px;padding:10px 18px;font-weight:700;transition:.18s}
+.btn.primary{background:linear-gradient(90deg,var(--violet),#6d28d9);color:#fff;box-shadow:0 10px 24px rgba(139,92,246,.35)}
+.btn.primary:hover{transform:translateY(-1px)}
+.btn.ghost{background:var(--surface);color:var(--text);border:1px solid var(--line)}
+.btn.gold{background:linear-gradient(90deg,var(--gold),#f59e0b);color:#231600}
+.proto{font-size:12px;color:var(--gold);border:1px dashed rgba(245,185,66,.5);padding:6px 10px;border-radius:999px}
+/* screens */
+.screen{display:none;animation:rise .35s ease}
+.screen.show{display:block}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+/* board */
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px}
+.kpi{background:linear-gradient(160deg,var(--card-2),var(--card));border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:var(--shadow)}
+.kpi b{font-size:30px;display:block}
+.kpi span{color:var(--muted);font-size:13px}
+.kpi.gold{border-color:rgba(245,185,66,.55)}
+.kpi.gold b{color:var(--gold)}
+.kpi.sky b{color:var(--sky)} .kpi.violet b{color:var(--violet-2)} .kpi.green b{color:var(--green)}
+.capture{display:flex;gap:10px;margin-bottom:18px}
+.capture input{flex:1;background:var(--input);border:1px solid var(--line);border-radius:14px;padding:13px 16px;color:var(--text);font-size:15px}
+.board{display:grid;grid-template-columns:1.25fr 1fr .8fr .7fr;gap:14px;align-items:start}
+.col{background:rgba(10,23,54,.35);border:1px solid var(--line);border-radius:18px;padding:14px;min-height:300px}
+html[data-theme="light"] .col{background:rgba(255,255,255,.55)}
+.col h3{margin:2px 4px 12px;font-size:15px;display:flex;align-items:center;gap:8px}
+.col h3 .n{margin-inline-start:auto;color:var(--faint);font-size:12px}
+.col.today{border-color:rgba(139,92,246,.6);box-shadow:0 0 0 1px rgba(139,92,246,.35),0 18px 40px rgba(139,92,246,.18)}
+.task{background:linear-gradient(160deg,var(--card-2),var(--card));border:1px solid var(--line);border-radius:14px;padding:13px;margin-bottom:10px;transition:.2s}
+.task:hover{transform:translateY(-2px);border-color:rgba(167,139,250,.55)}
+.task h4{margin:0 0 8px;font-size:14.5px;line-height:1.55}
+.meta{display:flex;gap:6px;flex-wrap:wrap;font-size:11.5px;color:var(--muted)}
+.chip{border:1px solid var(--line);border-radius:999px;padding:2px 9px}
+.chip.gold{color:var(--gold);border-color:rgba(245,185,66,.5)}
+.chip.sky{color:var(--sky);border-color:rgba(56,189,248,.45)}
+.chip.red{color:var(--red);border-color:rgba(251,113,133,.5)}
+.task .move{margin-top:10px;background:none;border:1px solid var(--line);color:var(--violet-2);border-radius:9px;padding:5px 12px;font-size:12px}
+.task .move:hover{background:rgba(139,92,246,.16)}
+.done-note{color:var(--faint);font-size:12.5px;text-align:center;padding:8px}
+/* chat */
+.chatwrap{display:grid;grid-template-columns:300px 1fr;gap:16px;align-items:start}
+.rooms{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:10px}
+.room{display:flex;gap:11px;align-items:center;width:100%;text-align:right;background:none;border:0;color:var(--text);padding:11px;border-radius:14px}
+.room:hover,.room.active{background:var(--surface-2)}
+.avatar{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;font-size:19px;flex:none;color:#fff}
+.room b{display:block;font-size:14px}
+.room small{color:var(--muted);font-size:12px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:170px}
+.room .unread{margin-inline-start:auto;background:var(--sky);color:#03263a;font-weight:800;font-size:11px;border-radius:999px;padding:1px 8px}
+.thread{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:var(--shadow)}
+.thread h3{margin:0 0 4px}
+.thread .sub{color:var(--muted);font-size:13px;margin-bottom:16px}
+.msg{max-width:78%;padding:12px 15px;border-radius:16px;margin-bottom:10px;line-height:1.7;font-size:14.5px;animation:rise .3s ease}
+.msg.me{margin-inline-start:auto;background:linear-gradient(135deg,var(--violet),#6d28d9);color:#fff;border-end-end-radius:4px}
+.msg.them{background:var(--surface-2);border:1px solid var(--line);border-end-start-radius:4px}
+.msg .who{font-size:11.5px;opacity:.75;display:block;margin-bottom:3px}
+.receipt{font-size:12px;color:var(--sky);border:1px dashed rgba(56,189,248,.45);border-radius:12px;padding:8px 12px;margin-bottom:12px}
+.timeline{display:flex;align-items:center;gap:0;margin:16px 0;background:var(--surface-2);border:1px solid var(--line);border-radius:14px;padding:14px}
+.step{flex:1;text-align:center;position:relative;font-size:12px;color:var(--faint)}
+.step i{display:block;width:16px;height:16px;border-radius:50%;background:var(--navy-3);border:2px solid var(--faint);margin:0 auto 6px;position:relative;z-index:1;transition:.3s}
+.step::before{content:"";position:absolute;top:8px;inset-inline-start:-50%;width:100%;height:2px;background:var(--line)}
+.step:first-child::before{display:none}
+.step.done{color:var(--green)} .step.done i{background:var(--green);border-color:var(--green)}
+.step.now{color:var(--sky);font-weight:700} .step.now i{background:var(--sky);border-color:var(--sky);box-shadow:0 0 0 6px rgba(56,189,248,.2);animation:pulse 1.4s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 10px rgba(56,189,248,.05)}}
+.composer{display:flex;gap:10px;margin-top:14px}
+.composer input{flex:1;background:var(--input);border:1px solid var(--line);border-radius:14px;padding:13px 16px;color:var(--text)}
+/* client */
+.client-head{display:flex;gap:18px;align-items:center;background:linear-gradient(140deg,var(--card-2),var(--card));border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:var(--shadow);margin-bottom:16px;flex-wrap:wrap}
+.client-head .avatar{width:64px;height:64px;font-size:28px;border-radius:20px}
+.client-head h3{margin:0;font-size:22px}
+.client-head p{margin:5px 0 0;color:var(--muted)}
+.health{margin-inline-start:auto;text-align:center}
+.health b{font-size:30px;color:var(--green);display:block}
+.health span{font-size:12px;color:var(--muted)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.tabs button{background:var(--surface);border:1px solid var(--line);color:var(--muted);border-radius:999px;padding:8px 18px}
+.tabs button.active{background:linear-gradient(90deg,var(--violet),#6d28d9);color:#fff;border-color:transparent}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px}
+.panel h4{margin:0 0 12px;font-size:15px}
+.panel li{margin-bottom:9px;color:var(--muted);line-height:1.7}
+.panel ul{margin:0;padding-inline-start:18px}
+.team{display:flex;gap:8px;flex-wrap:wrap}
+.member{display:flex;align-items:center;gap:8px;background:var(--surface-2);border:1px solid var(--line);border-radius:999px;padding:5px 12px 5px 6px;font-size:13px}
+.member .avatar{width:28px;height:28px;font-size:13px;border-radius:50%}
+/* mobile */
+.phonewrap{display:flex;gap:36px;align-items:flex-start;flex-wrap:wrap}
+.phone{width:360px;max-width:92vw;border:10px solid #0a0f22;border-radius:44px;overflow:hidden;box-shadow:var(--shadow);background:linear-gradient(170deg,var(--navy-1),var(--navy-2))}
+html[data-theme="light"] .phone{background:linear-gradient(170deg,#f6f8ff,#e6ecff)}
+.phone .p-head{padding:20px 18px 12px;display:flex;align-items:center;gap:10px}
+.phone .p-head img{width:38px;height:38px;object-fit:contain}
+.phone .p-head b{font-size:17px}
+.phone .p-body{padding:6px 16px 18px}
+.p-kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.p-kpi{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:13px}
+.p-kpi b{font-size:22px;display:block}
+.p-kpi span{font-size:11.5px;color:var(--muted)}
+.p-task{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:13px;margin-bottom:10px}
+.p-task h5{margin:0 0 6px;font-size:14px}
+.p-nav{display:flex;justify-content:space-around;border-top:1px solid var(--line);padding:12px 6px 18px;background:rgba(5,11,29,.35)}
+html[data-theme="light"] .p-nav{background:rgba(255,255,255,.7)}
+.p-nav button{background:none;border:0;color:var(--muted);font-size:11px;display:flex;flex-direction:column;align-items:center;gap:3px}
+.p-nav button.active{color:var(--violet-2)}
+.p-nav .ic{font-size:19px}
+.notes{max-width:520px}
+.notes li{margin-bottom:12px;line-height:1.8;color:var(--muted)}
+.notes b{color:var(--text)}
+.toast{position:fixed;bottom:26px;inset-inline-start:50%;transform:translateX(50%) translateY(20px);background:var(--surface-2);border:1px solid rgba(167,139,250,.5);color:var(--text);padding:12px 22px;border-radius:14px;opacity:0;pointer-events:none;transition:.3s;box-shadow:var(--shadow);z-index:50}
+.toast.show{opacity:1;transform:translateX(50%)}
+@media (max-width:1050px){.board{grid-template-columns:1fr 1fr}.kpis{grid-template-columns:1fr 1fr}.chatwrap{grid-template-columns:1fr}.grid2{grid-template-columns:1fr}}
+@media (max-width:760px){.app{grid-template-columns:1fr}.side{display:none}.board{grid-template-columns:1fr}.main{padding:16px 14px 70px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="side">
+    <div class="brand">
+      <img src="octopus-logo-original.png" alt="شعار Octopus الأصلي">
+      <div><h1>بيت القرار</h1><small>Octopus — أعماق حية</small></div>
+    </div>
+    <nav class="nav" id="nav">
+      <div class="grp">اليوم</div>
+      <button data-screen="board" class="active"><span class="dot on"></span>البورد<span class="badge">2 قرار</span></button>
+      <button data-screen="chat"><span class="dot on"></span>الشات<span class="badge sky">3</span></button>
+      <div class="grp">الشغل</div>
+      <button data-screen="client"><span class="dot on"></span>العملاء</button>
+      <button data-screen="mobile"><span class="dot"></span>الموبايل</button>
+      <div class="grp">الشركة</div>
+      <button><span class="dot"></span>الموظفون والأقسام</button>
+      <button><span class="dot"></span>الماليات</button>
+      <button><span class="dot"></span>التعليم والتطوير</button>
+      <button><span class="dot"></span>سجل الشركة</button>
+    </nav>
+    <div class="foot">نموذج بصري للاعتماد فقط.<br>بيانات توضيحية — لا بيانات حقيقية، ولا تعديل على النسخة الحية.</div>
+  </aside>
+
+  <main class="main">
+    <div class="top">
+      <div>
+        <h2 id="title">البورد — دماغي</h2>
+        <p id="subtitle">قرار اليوم أولًا، والشغال واضح، والخلص مطوي.</p>
+      </div>
+      <div class="spacer"></div>
+      <span class="proto">نموذج «أعماق حية» للاعتماد</span>
+      <input class="search" placeholder="ابحث عن مهمة، عميل، موظف…">
+      <button class="btn ghost" id="themeBtn">☀️ فاتح</button>
+      <button class="btn primary">+ إنشاء</button>
+    </div>
+
+    <!-- BOARD -->
+    <section class="screen show" id="screen-board">
+      <div class="kpis">
+        <div class="kpi gold"><b>2</b><span>قرار مستنيك النهاردة</span></div>
+        <div class="kpi violet"><b>6</b><span>شغال دلوقتي</span></div>
+        <div class="kpi sky"><b>3</b><span>رسائل تنفيذ جديدة</span></div>
+        <div class="kpi green"><b>19</b><span>خلص — مطوي بعدّاد</span></div>
+      </div>
+      <div class="capture">
+        <input id="captureInput" placeholder="دماغي: اكتب أي فكرة أو أمر واضغط إضافة…">
+        <button class="btn primary" id="captureBtn">إضافة للبورد</button>
+      </div>
+      <div class="board">
+        <div class="col today" data-col="today">
+          <h3>⭐ اللي هيتم اليوم <span class="n">3</span></h3>
+          <div class="task"><h4>اعتماد أول فيديو بالقالب الجديد قبل النشر</h4>
+            <div class="meta"><span class="chip gold">قرار هادي</span><span class="chip">تونة</span><span class="chip">النهاردة 8م</span></div>
+            <button class="move">نقل لشغال ←</button></div>
+          <div class="task"><h4>مراجعة سلحوف لقائمة 9 بدائل وحدود المجاني</h4>
+            <div class="meta"><span class="chip">سلحوف</span><span class="chip sky">جودة</span></div>
+            <button class="move">نقل لشغال ←</button></div>
+          <div class="task"><h4>حسم عرض ما قبل رمضان مع مستر سلطع</h4>
+            <div class="meta"><span class="chip gold">قرار هادي</span><span class="chip">مستر سلطع</span></div>
+            <button class="move">نقل لشغال ←</button></div>
+        </div>
+        <div class="col" data-col="doing">
+          <h3>🌊 اللي شغال عليه <span class="n">2</span></h3>
+          <div class="task"><h4>رادار المنافسين والتريندات الصباحي</h4>
+            <div class="meta"><span class="chip">حبار</span><span class="chip sky">يومي 7:15ص</span></div>
+            <button class="move">نقل لخلص ←</button></div>
+          <div class="task"><h4>نموذج بيت القرار «أعماق حية»</h4>
+            <div class="meta"><span class="chip">بهلوان + قنديل</span><span class="chip">عنكبوت البحر</span></div>
+            <button class="move">نقل لخلص ←</button></div>
+        </div>
+        <div class="col" data-col="inbox">
+          <h3>🧠 دماغي <span class="n">1</span></h3>
+          <div class="task"><h4>فكرة: سلسلة بحث TikTok لمتاجر سلة وزد</h4>
+            <div class="meta"><span class="chip">لسه بتتفرز</span></div>
+            <button class="move">نقل لليوم ←</button></div>
+        </div>
+        <div class="col" data-col="done">
+          <h3>✅ اللي خلص <span class="n">19</span></h3>
+          <div class="task"><h4>نظام حبار لذكاء التريندات</h4><div class="meta"><span class="chip">حبار</span></div></div>
+          <div class="task"><h4>قوالب ملف العميل بهوية Octopus</h4><div class="meta"><span class="chip">نجم البحر</span></div></div>
+          <div class="task"><h4>مراجعة حسابات Instagram وTikTok</h4><div class="meta"><span class="chip">تونة</span></div></div>
+          <div class="done-note">و16 كمان — اضغط للعرض</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAT -->
+    <section class="screen" id="screen-chat">
+      <div class="chatwrap">
+        <div class="rooms">
+          <button class="room active"><span class="avatar" style="background:linear-gradient(135deg,#38bdf8,#2563eb)">🦑</span>
+            <span><b>حبار — بحث وتريندات</b><small>الرادار جاهز، 3 أفكار ترندي</small></span><span class="unread">2</span></button>
+          <button class="room"><span class="avatar" style="background:linear-gradient(135deg,#8b5cf6,#6d28d9)">🐟</span>
+            <span><b>تونة — سوشيال</b><small>الفيديو الأول مستني اعتمادك</small></span><span class="unread">1</span></button>
+          <button class="room"><span class="avatar" style="background:linear-gradient(135deg,#f5b942,#f59e0b)">🐢</span>
+            <span><b>سلحوف — جودة</b><small>راجعت الادعاءات، سليمة</small></span></button>
+          <button class="room"><span class="avatar" style="background:linear-gradient(135deg,#34d399,#059669)">⭐</span>
+            <span><b>نجم البحر — عملاء</b><small>ملف عميل صفر محدّث</small></span></button>
+          <button class="room"><span class="avatar" style="background:linear-gradient(135deg,#fb7185,#e11d48)">🦀</span>
+            <span><b>مستر سلطع — عروض وماليات</b><small>العرض متوقف على قرارك</small></span></button>
+        </div>
+        <div class="thread">
+          <h3>حبار 🦑</h3>
+          <div class="sub">بحث وتريندات — كل أمر هنا يتحول لمهمة مرتبطة، والرد مربوط بمخرج.</div>
+          <div id="msgs">
+            <div class="msg me"><span class="who">هادي</span>حبار، عاوز تريندات النهاردة الحقيقية وأعلى فيديوهات المنافسين.</div>
+            <div class="receipt">✓ تم الاستلام والتوزيع — دي شهادة تسجيل فقط، التنفيذ بيبان في خط الحالة والمخرج.</div>
+            <div class="msg them"><span class="who">حبار</span>تمام. راجعت التايملاين والمنصات، والمخرج جاهز: 3 أفكار ترندي بسُكور وعمر تريند، مرتبطة بالمهمة تحت.</div>
+          </div>
+          <div class="timeline" id="timeline">
+            <div class="step done"><i></i>استلم</div>
+            <div class="step done"><i></i>وزّع</div>
+            <div class="step now"><i></i>شغال</div>
+            <div class="step"><i></i>مراجعة سلحوف</div>
+            <div class="step"><i></i>خلص بمخرج</div>
+          </div>
+          <div class="task"><h4>🔗 مهمة مرتبطة: رادار تريندات ومنافسين — مخرج اليوم</h4>
+            <div class="meta"><span class="chip sky">حبار</span><span class="chip">مراجع: سلحوف</span><span class="chip gold">مستني اعتماد هادي</span></div></div>
+          <div class="composer">
+            <input id="chatInput" placeholder="اكتب أمر أو رسالة… هيتحول لمهمة مرتبطة">
+            <button class="btn primary" id="sendBtn">إرسال</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CLIENT -->
+    <section class="screen" id="screen-client">
+      <div class="client-head">
+        <span class="avatar" style="background:linear-gradient(135deg,#8b5cf6,#38bdf8)">⭐</span>
+        <div>
+          <h3>عميل صفر — ملف توضيحي</h3>
+          <p>هدف: ليدز قوية في مصر والسعودية والخليج · الخطوة الجاية: اعتماد الشريحة الأولى</p>
+          <div class="meta" style="margin-top:10px"><span class="chip sky">نجم البحر قائد الحساب</span><span class="chip">تجديد: —</span><span class="chip gold">قرار مستني هادي</span></div>
+        </div>
+        <div class="health"><b>صحي</b><span>الصحة بسبب واضح:<br>بريف كامل، فريق معيّن، قرار واحد مفتوح</span></div>
+      </div>
+      <div class="tabs" id="clientTabs">
+        <button class="active">نظرة</button><button>البريف</button><button>المهام</button><button>النماذج والتقارير</button><button>السجل</button><button>روابط Drive</button>
+      </div>
+      <div class="grid2">
+        <div class="panel"><h4>فريق المشروع</h4>
+          <div class="team">
+            <span class="member"><span class="avatar" style="background:#059669">⭐</span>نجم البحر</span>
+            <span class="member"><span class="avatar" style="background:#2563eb">🦑</span>حبار</span>
+            <span class="member"><span class="avatar" style="background:#e11d48">🦀</span>مستر سلطع</span>
+            <span class="member"><span class="avatar" style="background:#f59e0b">🐢</span>سلحوف</span>
+            <span class="member"><span class="avatar" style="background:#6d28d9">🦭</span>كلب البحر</span>
+          </div>
+          <ul style="margin-top:14px">
+            <li>نواة ثابتة لكل عميل، ومتخصصون حسب الخدمة.</li>
+            <li>حزلقوف إشراف تنفيذي، وهادي يعتمد الاتجاه والسعر والصرف.</li>
+          </ul>
+        </div>
+        <div class="panel"><h4>اللي جاي قبل ما ييجي</h4>
+          <ul>
+            <li><b style="color:var(--gold)">قرار:</b> اعتماد شريحة متاجر السعودية ذات المبيعات.</li>
+            <li>تقرير أسبوعي سلايد واحدة بقرار، لا أرقام بلا معنى.</li>
+            <li>تقرير شهري مرفق كامل بهوية Octopus.</li>
+            <li>خطر متوقع: عرض واسع يضعف التأهيل قبل المكالمة.</li>
+          </ul>
+        </div>
+        <div class="panel"><h4>مهام مرتبطة</h4>
+          <ul>
+            <li>خطة ليدز 14 يوم — بانتظار اعتماد الشريحة.</li>
+            <li>مراجعة موقع وتحويل — حلزون.</li>
+            <li>رسائل قناتين للاختبار — دولفين والأوركا.</li>
+          </ul>
+        </div>
+        <div class="panel"><h4>ملف العميل الواحد</h4>
+          <ul>
+            <li>بريف 12 سؤالًا محفوظ في ملفه.</li>
+            <li>استراتيجية SOSTAC، خطة اختبار، تقارير.</li>
+            <li>عقود وفواتير واعتمادات وشكاوى وتجديد.</li>
+            <li>فصل كامل بين العملاء والصلاحيات.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- MOBILE -->
+    <section class="screen" id="screen-mobile">
+      <div class="phonewrap">
+        <div class="phone">
+          <div class="p-head">
+            <img src="octopus-logo-original.png" alt="شعار Octopus">
+            <div><b>بيت القرار</b><div style="font-size:12px;color:var(--muted)">أهلًا هادي — قرارين مستنيينك</div></div>
+          </div>
+          <div class="p-body">
+            <div class="p-kpis">
+              <div class="p-kpi"><b style="color:var(--gold)">2</b><span>قرار النهاردة</span></div>
+              <div class="p-kpi"><b style="color:var(--violet-2)">6</b><span>شغال دلوقتي</span></div>
+              <div class="p-kpi"><b style="color:var(--sky)">3</b><span>رسائل تنفيذ</span></div>
+              <div class="p-kpi"><b style="color:var(--green)">19</b><span>خلص</span></div>
+            </div>
+            <div class="p-task"><h5>⭐ اعتماد أول فيديو قبل النشر</h5>
+              <div class="meta"><span class="chip gold">قرارك</span><span class="chip">تونة</span><span class="chip">8م</span></div></div>
+            <div class="p-task"><h5>🦑 رادار التريندات جاهز بمخرج</h5>
+              <div class="meta"><span class="chip sky">حبار</span><span class="chip">مراجعة سلحوف</span></div></div>
+            <div class="p-task"><h5>⭐ عميل صفر: اعتماد الشريحة الأولى</h5>
+              <div class="meta"><span class="chip gold">قرارك</span><span class="chip">نجم البحر</span></div></div>
+            <button class="btn gold" style="width:100%">راجع قرارات النهاردة</button>
+          </div>
+          <div class="p-nav">
+            <button class="active"><span class="ic">🏠</span>اليوم</button>
+            <button><span class="ic">💬</span>الشات</button>
+            <button><span class="ic">⭐</span>العملاء</button>
+            <button><span class="ic">📋</span>المهام</button>
+            <button><span class="ic">👥</span>الشركة</button>
+          </div>
+        </div>
+        <div class="notes">
+          <h3 style="margin-top:4px">الموبايل أولًا، مش نسخة مصغرة</h3>
+          <ul>
+            <li><b>قرار اليوم فوق الطية:</b> أول ما تفتح تعرف مستنيك إيه.</li>
+            <li><b>شريط سفلي 5 وجهات:</b> اليوم، الشات، العملاء، المهام، الشركة.</li>
+            <li><b>لمس 44px وتباين AA:</b> بلا نصوص صغيرة ولا اقتطاع أساسي.</li>
+            <li><b>حركة وظيفية:</b> وصول رسالة وتغير حالة وانتقال بطاقة، وتنطفئ مع تقليل الحركة.</li>
+            <li><b>لون واحد بمعنى واحد:</b> موف فعل، سماوي شات، ذهبي قرار، أخضر/أحمر حالة فقط.</li>
+          </ul>
+          <button class="btn primary" id="advanceBtn">جرّب: تقدّم خط حالة التنفيذ ←</button>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+const titles={
+ board:["البورد — دماغي","قرار اليوم أولًا، والشغال واضح، والخلص مطوي."],
+ chat:["الشات — شركة حية","أمرك يتحول لمهمة، والرد مربوط بمخرج وحالة حقيقية."],
+ client:["ملف العميل","كل عميل له ملف كامل: بريف وفريق ومهام وتقارير وقرارات."],
+ mobile:["الموبايل","قرار اليوم فوق الطية، وشريط سفلي خمس وجهات."]
+};
+const toast=document.getElementById('toast');
+function showToast(t){toast.textContent=t;toast.classList.add('show');setTimeout(()=>toast.classList.remove('show'),2600)}
+document.querySelectorAll('#nav button[data-screen]').forEach(b=>{
+ b.onclick=()=>{
+  document.querySelectorAll('#nav button').forEach(x=>x.classList.remove('active'));
+  b.classList.add('active');
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('show'));
+  document.getElementById('screen-'+b.dataset.screen).classList.add('show');
+  document.getElementById('title').textContent=titles[b.dataset.screen][0];
+  document.getElementById('subtitle').textContent=titles[b.dataset.screen][1];
+ };
+});
+const themeBtn=document.getElementById('themeBtn');
+themeBtn.onclick=()=>{
+ const h=document.documentElement;
+ const light=h.dataset.theme!=='light';
+ h.dataset.theme=light?'light':'dark';
+ themeBtn.textContent=light?'🌙 داكن':'☀️ فاتح';
+ showToast(light?'الوضع الفاتح — نفس الهوية، طبقات واضحة':'الوضع الداكن — أعماق حية');
+};
+// board capture + move
+const cols={today:'doing',doing:'done',inbox:'today',done:'done'};
+function bindMove(task){
+ const btn=task.querySelector('.move'); if(!btn)return;
+ btn.onclick=()=>{
+  const from=task.closest('.col').dataset.col;
+  const to=cols[from];
+  if(to===from){showToast('دي خلصانة خلاص ✅');return}
+  document.querySelector(`.col[data-col="${to}"]`).appendChild(task);
+  btn.textContent=to==='doing'?'نقل لخلص ←':to==='done'?'خلصت ✅':'نقل لشغال ←';
+  showToast('اتحركت البطاقة — حركة تشرح الفعل، مش زخرفة');
+ };
+}
+document.querySelectorAll('.task').forEach(bindMove);
+document.getElementById('captureBtn').onclick=()=>{
+ const v=document.getElementById('captureInput').value.trim();
+ if(!v){showToast('اكتب الفكرة الأول في دماغي');return}
+ const d=document.createElement('div');d.className='task';
+ d.innerHTML=`<h4></h4><div class="meta"><span class="chip">دماغي</span><span class="chip sky">لسه بتتفرز</span></div><button class="move">نقل لليوم ←</button>`;
+ d.querySelector('h4').textContent=v;
+ document.querySelector('.col[data-col="inbox"]').appendChild(d);
+ bindMove(d);
+ document.getElementById('captureInput').value='';
+ showToast('اتسجلت في دماغي — الفرز والتوزيع خطوة جاية واضحة');
+};
+// chat send + status progression (prototype honesty)
+let stage=2;
+const steps=document.querySelectorAll('#timeline .step');
+function paintSteps(){
+ steps.forEach((s,i)=>{
+  s.classList.toggle('done',i<stage);
+  s.classList.toggle('now',i===stage);
+ });
+}
+document.getElementById('sendBtn').onclick=()=>{
+ const inp=document.getElementById('chatInput');const v=inp.value.trim();
+ if(!v){showToast('اكتب الأمر الأول');return}
+ const m=document.createElement('div');m.className='msg me';
+ m.innerHTML='<span class="who">هادي</span>';m.appendChild(document.createTextNode(v));
+ document.getElementById('msgs').appendChild(m);
+ const r=document.createElement('div');r.className='receipt';
+ r.textContent='✓ تم الاستلام وإنشاء مهمة مرتبطة — التنفيذ يبان في خط الحالة، لا رد وهمي.';
+ document.getElementById('msgs').appendChild(r);
+ inp.value='';stage=2;paintSteps();
+ showToast('الأمر بقى مهمة مرتبطة بالشات');
+};
+document.getElementById('advanceBtn').onclick=()=>{
+ if(stage<steps.length-1){stage++;paintSteps();showToast('خط الحالة اتقدم: '+steps[stage].textContent.trim())}
+ else{stage=steps.length;paintSteps();showToast('خلص بمخرج — لا إغلاق بلا دليل ✅')}
+};
+// rooms + client tabs
+document.querySelectorAll('.room').forEach(r=>r.onclick=()=>{
+ document.querySelectorAll('.room').forEach(x=>x.classList.remove('active'));r.classList.add('active');
+ const u=r.querySelector('.unread');if(u)u.remove();
+ showToast('غرفة مفتوحة — آخر رسالة وحالة تنفيذ ظاهرة');
+});
+document.querySelectorAll('#clientTabs button').forEach(t=>t.onclick=()=>{
+ document.querySelectorAll('#clientTabs button').forEach(x=>x.classList.remove('active'));t.classList.add('active');
+ showToast('تبويب «'+t.textContent+'» داخل نفس ملف العميل');
+});
+document.querySelectorAll('.p-nav button').forEach(b=>b.onclick=()=>{
+ document.querySelectorAll('.p-nav button').forEach(x=>x.classList.remove('active'));b.classList.add('active');
+});
+paintSteps();
+</script>
+</body>
+</html>
